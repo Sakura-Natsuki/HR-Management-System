@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.springbootai.mapper.UserMapper">
+
+    <select id="findByAccount" resultType="user" parameterType="string">
+        select * from sys_user
+        where account = #{account}
+        limit 1
+    </select>
+
+    <select id="selectAll" resultType="user">
+        select * from sys_user order by id
+    </select>
+
+    <insert id="insertUser" parameterType="user" useGeneratedKeys="true" keyProperty="id">
+        insert into sys_user (
+            account,
+            password,
+            real_name,
+            enterprise_name,
+            role,
+            create_time,
+            update_time
+        )
+        values (
+            #{account},
+            #{password},
+            #{realName},
+            #{enterpriseName},
+            #{role},
+            date_format(now(), '%Y-%m-%d %H:%i:%s'),
+            date_format(now(), '%Y-%m-%d %H:%i:%s')
+        )
+    </insert>
+
+    <update id="updateUser" parameterType="user">
+        update sys_user
+        set account = #{account},
+            real_name = #{realName},
+            enterprise_name = #{enterpriseName},
+            role = #{role},
+            update_time = date_format(now(), '%Y-%m-%d %H:%i:%s')
+            <if test="password != null and password != ''">
+                , password = #{password}
+            </if>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteUser" parameterType="int">
+        delete from sys_user where id = #{id}
+    </delete>
+
+</mapper>

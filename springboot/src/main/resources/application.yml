@@ -1,0 +1,23 @@
+#服务器端口号
+server:
+  port: 9090
+
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/cooperate?serverTimezone=UTC&characterEncoding=utf-8&useSSL=false
+    username: root
+    password: etoak
+  ai:
+    deepseek:
+      api-key: ${DEEPSEEK_API_KEY:not-configured}
+      base-url: ${DEEPSEEK_BASE_URL:https://api.deepseek.com}
+      model: ${DEEPSEEK_MODEL:deepseek-chat}
+
+mybatis-plus:
+  type-aliases-package: com.springbootai.bean
+  mapper-locations: classpath*:/mappers/*.xml
+
+pagehelper:
+  helper-dialect: mysql
+  reasonable: true

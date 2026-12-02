@@ -1,0 +1,13 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "Run Spring Boot App",
+      "request": "launch",
+      "mainClass": "com.springbootai.App",
+      "cwd": "${workspaceFolder}/springboot",
+      "console": "internalConsole"
+    }
+  ]
+}
